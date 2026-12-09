@@ -85,36 +85,25 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Right Side: Role Switcher & Account Status Box */}
         <div className="flex flex-wrap items-center gap-2.5 justify-between lg:justify-end">
           
-          {/* Role Switcher (สถานศึกษา vs คณะกรรมการประเมิน) */}
-          <div className="flex items-center bg-[#081a35] p-1 rounded-xl border border-blue-400/40 text-xs">
-            <span className="text-[11px] text-slate-300 px-2 font-semibold hidden sm:inline">
-              สิทธิ์ใช้งาน:
+          {/* Role Switcher (Multi-Role selector) */}
+          <div className="flex items-center bg-[#081a35] p-1 rounded-xl border border-blue-400/40 text-xs gap-1">
+            <span className="text-[11px] text-slate-300 px-2 font-semibold hidden xl:inline">
+              สิทธิ์:
             </span>
-            <button
-              type="button"
-              onClick={() => onRoleChange('college')}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-['Prompt',sans-serif] font-semibold transition cursor-pointer ${
-                currentRole === 'college'
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'text-slate-300 hover:text-white'
-              }`}
+            <select
+              value={currentRole}
+              onChange={(e) => onRoleChange(e.target.value as UserRole)}
+              className="bg-blue-900/80 text-white font-semibold font-['Prompt',sans-serif] px-3 py-1.5 rounded-lg border border-blue-400/50 focus:outline-none cursor-pointer text-xs"
             >
-              <Building2 className="w-3.5 h-3.5" />
-              <span>สถานศึกษา (วทอ.ตากสินระยอง)</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onRoleChange('evaluator')}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-['Prompt',sans-serif] font-semibold transition cursor-pointer ${
-                currentRole === 'evaluator'
-                  ? 'bg-[#d97706] text-white shadow-xs'
-                  : 'text-slate-300 hover:text-amber-300'
-              }`}
-            >
-              <Scale className="w-3.5 h-3.5 text-amber-300" />
-              <span>คณะกรรมการประเมิน</span>
-            </button>
+              <option value="admin1">👑 แอดมิน 1 (สูงสุด)</option>
+              <option value="admin2">🛡️ แอดมิน 2 (รอง)</option>
+              <option value="staff">📋 เจ้าหน้าที่งาน</option>
+              <option value="advisor">👨‍🏫 ครูที่ปรึกษา</option>
+              <option value="club_sec">📝 เลขานุการชมรม</option>
+              <option value="student">🎓 นักเรียน/นักศึกษา</option>
+              <option value="college">🏫 สถานศึกษา (วทอ.ตากสิน)</option>
+              <option value="evaluator">⚖️ คณะกรรมการประเมิน</option>
+            </select>
           </div>
 
           {/* Current Account Status Card */}

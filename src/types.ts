@@ -1,4 +1,25 @@
-export type UserRole = 'college' | 'evaluator' | 'officer';
+export type UserRole = 
+  | 'admin1' 
+  | 'admin2' 
+  | 'staff' 
+  | 'advisor' 
+  | 'student' 
+  | 'club_sec' 
+  | 'college' 
+  | 'evaluator';
+
+export interface SystemAccountRecord {
+  id: string;
+  username: string;
+  fullName: string;
+  role: UserRole;
+  roleLabel: string;
+  departmentOrClub: string;
+  email: string;
+  phone: string;
+  status: 'ปกติ' | 'ระงับการใช้งาน';
+  lastLogin: string;
+}
 
 export interface StandardItem {
   id: number;
@@ -76,6 +97,7 @@ export type NavTab =
   | 'membersClubs' 
   | 'evidenceArchive' 
   | 'evalHistory' 
+  | 'accounts'
   | 'manual';
 
 export type ActiveMenu =

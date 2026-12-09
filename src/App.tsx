@@ -14,6 +14,7 @@ import { PrintSARReportView } from './components/PrintSARReportView';
 import { Sidebar } from './components/Sidebar';
 import { StudentCountView } from './components/StudentCountView';
 import { AIAssistantWidget } from './components/AIAssistantWidget';
+import { SystemAccountsView } from './components/SystemAccountsView';
 
 import { 
   NavTab, 
@@ -25,7 +26,8 @@ import {
   EvaluationRequest, 
   StandardCriteriaItem,
   EvaluationItemStatus,
-  SandboxBackupData 
+  SandboxBackupData,
+  SystemAccountRecord 
 } from './types';
 
 import { 
@@ -36,6 +38,7 @@ import {
   INITIAL_EVAL_REQUESTS,
   DEFAULT_STANDARD_CRITERIA 
 } from './data/mockData';
+import { INITIAL_SYSTEM_ACCOUNTS } from './data/mockAccounts';
 
 export default function App() {
   const [currentTab, setCurrentTab] = useState<NavTab>('home');
@@ -122,6 +125,19 @@ export default function App() {
     return DEFAULT_STANDARD_CRITERIA;
   });
 
+  // 7. System Accounts state (RBAC Management)
+  const [accounts, setAccounts] = useState<SystemAccountRecord[]>(() => {
+    const saved = localStorage.getItem('aft_center_accounts');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch {
+        return INITIAL_SYSTEM_ACCOUNTS;
+      }
+    }
+    return INITIAL_SYSTEM_ACCOUNTS;
+  });
+
   // Persist states to localStorage
   useEffect(() => {
     localStorage.setItem('aft_center_projects', JSON.stringify(projects));
@@ -146,6 +162,10 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('aft_center_criteria', JSON.stringify(criteriaList));
   }, [criteriaList]);
+
+  useEffect(() => {
+    localStorage.setItem('aft_center_accounts', JSON.stringify(accounts));
+  }, [accounts]);
 
   // Project handlers
   const handleUpdateProject = (updated: ProjectItem) => {
@@ -387,6 +407,7 @@ export default function App() {
                     {currentTab === 'membersClubs' && 'ข้อมูลสมาชิก & ชมรมวิชาชีพ'}
                     {currentTab === 'evidenceArchive' && 'คลังเอกสารหลักฐาน (ผป.1-1 ถึง ผป.9)'}
                     {currentTab === 'evalHistory' && 'ผลการประเมินย้อนหลัง'}
+                    {currentTab === 'accounts' && 'จัดการสิทธิ์ & บัญชีผู้ใช้งานระบบ (RBAC)'}
                     {currentTab === 'manual' && 'คู่มือการใช้งานระบบ'}
                   </span>
                 </>
@@ -453,6 +474,15 @@ export default function App() {
 
           {currentTab === 'evalHistory' && (
             <EvalHistoryView />
+          )}
+
+          {currentTab === 'accounts' && (
+            <SystemAccountsView
+              accounts={accounts}
+              setAccounts={setAccounts}
+              currentRole={currentRole}
+              onSwitchRole={setCurrentRole}
+            />
           )}
 
           {currentTab === 'manual' && (

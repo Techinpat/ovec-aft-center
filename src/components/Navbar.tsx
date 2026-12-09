@@ -83,6 +83,14 @@ export const Navbar: React.FC<NavbarProps> = ({
       badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
     },
     {
+      id: 'accounts' as NavTab,
+      label: 'จัดการสิทธิ์ & บัญชีผู้ใช้',
+      sublabel: '(RBAC)',
+      icon: Users,
+      badge: 'แอดมิน/จนท.',
+      badgeColor: 'bg-indigo-100 text-indigo-900 border-indigo-300 font-bold',
+    },
+    {
       id: 'manual' as NavTab,
       label: 'คู่มือการใช้งานระบบ',
       icon: BookOpen,

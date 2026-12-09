@@ -52,16 +52,16 @@ export const TopSecurityBanner: React.FC<TopSecurityBannerProps> = ({
           {/* Role Switcher Button */}
           <div className="flex items-center gap-1 bg-slate-800/90 p-0.5 rounded-lg border border-slate-700">
             <button
-              onClick={() => onRoleChange('officer')}
+              onClick={() => onRoleChange('staff')}
               className={`px-2 py-0.5 rounded text-[11px] font-semibold transition flex items-center gap-1 cursor-pointer ${
-                currentRole === 'officer'
+                currentRole === 'staff'
                   ? 'bg-blue-600 text-white shadow-xs'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
-              title="สลับเป็นสิทธิ์เจ้าหน้าที่สถานศึกษา (เพื่อแนบหลักฐาน/อัปโหลดไฟล์)"
+              title="สลับเป็นสิทธิ์เจ้าหน้าที่งานแผนงาน"
             >
               <User className="w-3 h-3" />
-              <span>จนท.สถานศึกษา</span>
+              <span>เจ้าหน้าที่งาน</span>
             </button>
             <button
               onClick={() => onRoleChange('evaluator')}
