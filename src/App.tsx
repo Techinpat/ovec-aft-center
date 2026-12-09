@@ -15,6 +15,7 @@ import { Sidebar } from './components/Sidebar';
 import { StudentCountView } from './components/StudentCountView';
 import { AIAssistantWidget } from './components/AIAssistantWidget';
 import { SystemAccountsView } from './components/SystemAccountsView';
+import { GASConfigModal } from './components/GASConfigModal';
 
 import { 
   NavTab, 
@@ -46,6 +47,7 @@ export default function App() {
   const [currentRole, setCurrentRole] = useState<UserRole>('college');
   const [isPrintSAROpen, setIsPrintSAROpen] = useState<boolean>(false);
   const [isSidebarOpenMobile, setIsSidebarOpenMobile] = useState<boolean>(false);
+  const [isGASConfigOpen, setIsGASConfigOpen] = useState<boolean>(false);
 
   // 1. Projects state
   const [projects, setProjects] = useState<ProjectItem[]>(() => {
@@ -368,12 +370,19 @@ export default function App() {
           onExportJSON={handleExportJSON}
           onImportJSON={handleImportJSON}
           onResetSandbox={handleResetSandbox}
+          onOpenGASConfig={() => setIsGASConfigOpen(true)}
           projectsCount={projects.length}
           filesCount={uploadedFiles.length}
           usersCount={clubUsers.length}
           membersCount={outstandingMembers.length}
         />
       </div>
+
+      {/* GAS Config Modal */}
+      <GASConfigModal
+        isOpen={isGASConfigOpen}
+        onClose={() => setIsGASConfigOpen(false)}
+      />
 
       {/* 5. Main Layout with Sidebar on Left and Content on Right */}
       <div className="flex-1 flex max-w-7xl mx-auto w-full no-print">

@@ -19,6 +19,7 @@ interface SandboxToolBarProps {
   onExportJSON: () => void;
   onImportJSON: (data: SandboxBackupData) => void;
   onResetSandbox: () => void;
+  onOpenGASConfig: () => void;
   projectsCount: number;
   filesCount: number;
   usersCount: number;
@@ -30,6 +31,7 @@ export const SandboxToolBar: React.FC<SandboxToolBarProps> = ({
   onExportJSON,
   onImportJSON,
   onResetSandbox,
+  onOpenGASConfig,
   projectsCount,
   filesCount,
   usersCount,
@@ -152,7 +154,17 @@ export const SandboxToolBar: React.FC<SandboxToolBarProps> = ({
             <span>นำเข้า JSON</span>
           </button>
 
-          {/* 4. ปุ่มล้างข้อมูลซ้อมใหม่ */}
+          {/* 4. ปุ่มตั้งค่าเชื่อมต่อ GAS */}
+          <button
+            onClick={onOpenGASConfig}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition cursor-pointer"
+            title="ตั้งค่าเชื่อมต่อ Google Apps Script Web App URL"
+          >
+            <Database className="w-3.5 h-3.5 text-indigo-600" />
+            <span>🔗 เชื่อมต่อ Google Sheets</span>
+          </button>
+
+          {/* 5. ปุ่มล้างข้อมูลซ้อมใหม่ */}
           <button
             onClick={() => setShowResetConfirm(true)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition cursor-pointer"
